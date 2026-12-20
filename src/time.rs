@@ -286,7 +286,7 @@ pub fn wall_clock(at: Timestamp, tz: &TimeZone, form: WallClock) -> String {
         WallClock::Weekday => "%a %H:%M",
         WallClock::Date => "%b %-d",
     };
-    at.to_zoned(tz.clone()).strftime(format).to_string()
+    at.to_zoned_datetime(tz.clone()).strftime(format).to_string()
 }
 
 #[cfg(test)]

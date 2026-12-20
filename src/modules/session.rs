@@ -60,7 +60,7 @@ impl Module for SessionModule {
                 .now
                 .checked_sub(jiff::SignedDuration::from_secs(i64::try_from(elapsed).unwrap_or(0)))
         {
-            let zoned = started.to_zoned(ctx.tz.clone());
+            let zoned = started.to_zoned_datetime(ctx.tz.clone());
             segs.push(seg(cfg, format!(" since {}", zoned.strftime("%H:%M")), "start"));
         }
         Rendered::fresh(segs)
@@ -288,7 +288,7 @@ impl Module for ClockModule {
         // `tz` was resolved once, by the parser, which reported one that
         // names no zone.
         let zone = cfg.zone().cloned().unwrap_or_else(|| ctx.tz.clone());
-        let zoned = ctx.now.to_zoned(zone);
+        let zoned = ctx.now.to_zoned_datetime(zone);
         let mut segs: Vec<Segment> = Vec::new();
         if cfg.bool("spinner") {
             // With `spinner_frames` the icon already is this tick's frame
