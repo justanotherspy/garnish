@@ -384,3 +384,8 @@ Compacted on 2026-09-12 and again on 2026-09-26.
   pushing straight to `main` can meet. Decided: the octo-sts app becomes a
   bypass actor on that ruleset (every publisher pushes directly, and the
   tap's `audit` re-checks each cask on push), not a PR per release.
+- **2026-12-29** — CI had no check for vulnerable dependencies; only
+  Renovate's alerts covered them, and those block nothing. New `advisories`
+  job (cargo-deny against RustSec, policy in `deny.toml`): vulnerable,
+  unmaintained, unsound and yanked crates all fail. The lockfile passed as
+  it was.

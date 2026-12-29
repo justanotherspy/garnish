@@ -65,6 +65,28 @@ jobs:
       - if: failure()
         run: ./scripts/ci-annotate.sh ci.log
 
+  # Every crate in Cargo.lock against the RustSec advisory database, fetched
+  # fresh on each run (deny.toml holds the policy). A job of its own, so an
+  # advisory published overnight reads as that and not as a broken build.
+  advisories:
+    name: advisories (cargo-deny)
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    env:
+      # cargo-deny only needs `cargo metadata`: stable does that without
+      # installing the nightly rust-toolchain.toml names.
+      RUSTUP_TOOLCHAIN: stable
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - run: rustup toolchain install stable --profile minimal
+      - uses: taiki-e/install-action@062d82859d20a0f57c83c675991076a8024f2d02 # v2.91.1
+        with:
+          tool: cargo-deny
+          fallback: none
+      - run: cargo deny --all-features --locked check advisories
+
   # Latency numbers on shared runners are not comparable to the budget in
   # SPEC § 8, so this never gates; run it by hand and read the artifact.
   bench:
