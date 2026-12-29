@@ -161,8 +161,11 @@ make install      # cargo install --path . --locked
 CI (`.github/workflows/ci.yml`) runs `scripts/setup.sh` + `scripts/ci.sh` on
 Linux and `make check` + `scripts/test-scripts.sh` on macOS (the only
 coverage of Mac-only paths) for pushes to `main`, tags and PRs; the bench
-job is manual. **Every action is pinned to a full commit SHA** with a
-`# vX.Y.Z` comment (Renovate bumps them); a downloaded tool is pinned and
+job is manual. The `advisories` job checks `Cargo.lock` against RustSec with
+cargo-deny (`deny.toml`; `cargo deny --all-features --locked check
+advisories` by hand): fix a finding with `cargo update`, and ignore one only
+with its id, a reason and an expiry. **Every action is pinned to a full
+commit SHA** with a `# vX.Y.Z` comment (Renovate bumps them); a downloaded tool is pinned and
 sha256-checked (`setup.sh`: bump the cargo-nextest version and its three
 hashes together). On failure `scripts/ci-annotate.sh` turns test, clippy and
 rustfmt failures into check-run annotations.
